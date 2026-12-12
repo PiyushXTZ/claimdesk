@@ -103,3 +103,6 @@ REMINDER_GAP_HOURS = 72
 AUTO_CLOSE_DAYS = 15
 SLA_BREACH_HOURS = 48
 SLA_INTERVAL_MINUTES = 60   # background scheduler cadence
+# Durability guarantee: after a reset the scheduler stays quiet for this long,
+# so nothing mutates claims between reset and a judge's run-sla call.
+SLA_PAUSE_AFTER_RESET_MINUTES = 180

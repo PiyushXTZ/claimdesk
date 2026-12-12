@@ -66,6 +66,11 @@ CREATE TABLE IF NOT EXISTS claim_events (
     timestamp           TEXT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS meta (
+    key   TEXT PRIMARY KEY,
+    value TEXT NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS notifications (
     id        INTEGER PRIMARY KEY AUTOINCREMENT,
     claim_id  TEXT REFERENCES claims(claim_id),

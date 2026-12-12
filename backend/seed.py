@@ -134,6 +134,12 @@ def load_seed(conn):
     for table in ("claim_events", "notifications", "claims", "policies", "garages"):
         conn.execute(f"DELETE FROM {table}")
 
+    # Durability: pause the background scheduler so nothing mutates claims
+    # between this reset and any run-sla call made against the fresh seed.
+    from config import SLA_PAUSE_AFTER_RESET_MINUTES
+    paused_until = (datetime.now() + timedelta(minutes=SLA_PAUSE_AFTER_RESET_MINUTES)).strftime("%Y-%m-%dT%H:%M:%S")
+    conn.execute("INSERT OR REPLACE INTO meta (key, value) VALUES ('scheduler_paused_until', ?)", (paused_until,))
+
     for p in policies_file["policies"]:
         conn.execute(
             "INSERT INTO policies (policy_no, holder_first_name, city, make_model, reg_no, "

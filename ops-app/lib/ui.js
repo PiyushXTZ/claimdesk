@@ -53,6 +53,13 @@ export const FLAG_BADGE = {
   NCB_ADVISORY: "bg-violet-100 text-violet-700",
 };
 
+export const PRIORITY_COLORS = {
+  CRITICAL: "bg-rose-600 text-white",
+  HIGH: "bg-orange-500 text-white",
+  MEDIUM: "bg-amber-100 text-amber-700",
+  LOW: "bg-slate-100 text-slate-600",
+};
+
 export function inr(n) {
   return `₹${(n || 0).toLocaleString("en-IN")}`;
 }

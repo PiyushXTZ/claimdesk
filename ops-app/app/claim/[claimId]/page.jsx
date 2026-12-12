@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import { api, useAuth, usePolling } from "@/lib/api";
-import { FLAG_BADGE, ageSince, inr } from "@/lib/ui";
+import { FLAG_BADGE, PRIORITY_COLORS, ageSince, inr } from "@/lib/ui";
 import StatusDropdown from "@/components/StatusDropdown";
 import EventHistory from "@/components/EventHistory";
 
@@ -161,6 +161,31 @@ export default function ClaimWorkspace() {
 
         {/* right column: actions */}
         <div className="space-y-4">
+          {claim.priority && (
+            <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+              <div className="mb-2 flex items-center justify-between">
+                <h3 className="font-semibold">Priority</h3>
+                <span className={`rounded-lg px-2 py-0.5 text-xs font-bold ${PRIORITY_COLORS[claim.priority.label] || "bg-slate-100"}`}>
+                  {claim.priority.label} · {claim.priority.score}/100
+                </span>
+              </div>
+              <table className="w-full text-sm">
+                <tbody>
+                  {claim.priority.breakdown.map((b) => (
+                    <tr key={b.factor} className="border-b border-slate-50 last:border-0">
+                      <td className="py-1.5">{b.factor}</td>
+                      <td className="py-1.5 text-xs text-slate-400">{b.detail}</td>
+                      <td className="py-1.5 text-right font-semibold">+{b.points}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              {(claim.priority.reasons || []).length > 0 && (
+                <p className="mt-2 text-xs text-slate-500">Why: {claim.priority.reasons.join(", ")}</p>
+              )}
+            </section>
+          )}
+
           <StatusDropdown claim={claim} />
 
           <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">

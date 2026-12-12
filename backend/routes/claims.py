@@ -23,6 +23,7 @@ from config import STATUSES, TRANSITIONS
 from db import get_db, parse_json_cols
 from engine.triage import evaluate
 from events import append_event, get_events, record_notification
+from priority import compute_priority
 from routes.meta import _policy_payload
 from schemas import ClaimIn, DocumentsIn, NoteIn, StatusIn
 
@@ -261,6 +262,7 @@ def list_claims(
         c["network"] = bool(c["network"])
         amount = c.get("approved_amount_inr")
         c["amount_inr"] = amount if amount is not None else c.get("estimated_payable_inr")
+        c["priority"] = compute_priority(c)
         claims.append(c)
     return {"claims": claims, "count": len(claims)}
 
@@ -277,6 +279,7 @@ def claim_detail(claim_id: str):
         ).fetchone()
         events = get_events(conn, claim_id)
     claim["bookmarked"] = bool(claim["bookmarked"])
+    claim["priority"] = compute_priority(claim)
     g = dict(garage)
     g["network"] = bool(g["network"])
     return {"claim": claim, "policy": _policy_payload(policy), "garage": g, "events": events}
