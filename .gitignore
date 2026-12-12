@@ -1,0 +1,16 @@
+# Python
+backend/.venv/
+backend/claimdesk.db
+backend/claimdesk.db-wal
+backend/claimdesk.db-shm
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+.next/
+out/
+
+# OS
+.DS_Store
+Thumbs.db
